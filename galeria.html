@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameFinder - Galería</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+  background: radial-gradient(circle at top, #dad0da, #beadc5, #7c757f);
+  font-family: 'Poppins', sans-serif;
+  color: #3f2e4d;
+}
+header {
+  background-color: rgba(255,255,255,0.15);
+  backdrop-filter: blur(5px);
+  padding: 10px 30px;
+  border-radius: 0 0 15px 15px;
+}
+header h1 {
+  color: #3f2e4d;
+  font-weight: 600;
+}
+.nav-link {
+  color: #3f2e4d !important;
+  font-weight: 500;
+}
+.nav-link:hover { color: #fff !important; }
+.search-bar {
+  text-align: center;
+  margin: 30px 0;
+}
+.search-bar input {
+  width: 60%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  padding: 20px 40px;
+}
+.game-card {
+  background-color: rgba(255,255,255,0.15);
+  border-radius: 15px;
+  text-align: center;
+  padding: 15px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+.game-card:hover {
+  transform: scale(1.03);
+  background-color: rgba(255,255,255,0.25);
+}
+.game-card h5 { margin-top: 10px; }
+.carousel-inner img, .carousel-inner iframe {
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: rgba(0,0,0,0.2);
+  color: #fff;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<header class="d-flex justify-content-between align-items-center">
+  <h1>🎮 GameFinder - Galería</h1>
+  <nav>
+    <ul class="nav">
+      <li class="nav-item"><a class="nav-link" href="pagdinicio.html">Inicio</a></li>
+      <li class="nav-item"><a class="nav-link" href="ranking.html">Ranking</a></li>
+      <li class="nav-item"><a class="nav-link" href="comunidad.html">Comunidad</a></li>
+      <li class="nav-item"><a class="nav-link" href="juegos.html">Juegos</a></li>
+      <li class="nav-item"><a class="nav-link" href="lonuevo.html">Lo nuevo</a></li>
+      <li class="nav-item"><a class="nav-link" href="proximamente.html">Próximamente</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="search-bar">
+  <input type="text" id="searchInput" placeholder="Buscar un juego..." oninput="buscarJuego()">
+</section>
+
+<section id="galleryContainer" class="gallery-grid"></section>
+
+<footer>© 2025 GameFinder - Todos los derechos reservados</footer>
+
+<script>
+const juegos = [
+  {nombre: "Minecraft", link: "juegos/minecraft.html", fotos: ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzsDKHV6gAMk7Pnh-s5rWY3MJjh5kTwiMdow&s", "https://image.api.playstation.com/vulcan/ap/rnd/202407/1020/91fe046f742042e3b31e57f7731dbe2226e1fd1e02a36223.jpg"],videos: [ "https://www.youtube.com/embed/2tEsn5sHEcc", "https://www.youtube.com/embed/-OZWTLS4y_Y", "https://www.youtube.com/embed/mxHIFijxTZY" ]},
+  {nombre: "Fortnite", link: "juegos/fortnite.html", fotos: ["https://external-preview.redd.it/i-put-some-clips-i-got-into-a-short-vid-v0-YXk1cjJsc2FyaHJiMVaWG1J0pbQ2ol4EOd4NEoFT19ZzqIcXTs5FvbXvfS_v.png?format=pjpg&auto=webp&s=e11f18fdd5cb87fa65781c369c3979436646a455", "https://i.ytimg.com/vi/7kvgHbtfHsg/maxresdefault.jpg"],videos: [ "https://www.youtube.com/embed/66eAN56g7D8","https://www.youtube.com/embed/GQm0M7i3veA","https://www.youtube.com/embed/AlABOZhCCqU"]},
+  {nombre:"Roblox",link:"juegos/roblox.html",fotos:["https://i.ytimg.com/vi/8VdoSeWhKWY/hqdefault.jpg","https://www.animationmagazine.net/wordpress/wp-content/uploads/Clip-It-Key-Art.jpg"],videos:["https://www.youtube.com/embed/z8PvTrE54nk","https://www.youtube.com/embed/9liHrub7xMg","https://www.youtube.com/embed/ru4ZK21XgLU"]},
+  {nombre:"Call of Duty: Warzone",link:"juegos/warzone.html",fotos:["https://i.ytimg.com/vi/SaMmITZr3WU/maxresdefault.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsgb9CdbVyuwUZR-rj3eE9S8sk3yVJBCddUw&s"],videos:["https://www.youtube.com/embed/pqPCFUUbMiU","https://www.youtube.com/embed/SXpnKJBhL48","https://www.youtube.com/embed/0E44DClsX5Q"]},
+  {nombre:"Phasmophobia",link:"juegos/phasmophobia.html",fotos:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDXOw4Lcvr7MRjBOUAn1UxPjbwAOFaELY-eg&s","https://i.ytimg.com/vi/6sJ0TC22NR8/maxresdefault.jpg"],videos:["https://www.youtube.com/embed/adFNARIHlOs","https://www.youtube.com/embed/jpgpTn5Ytr0","https://www.youtube.com/embed/xLYquCSmvZY"]},
+  {nombre:"Rocket League",link:"juegos/rocketleague.html",fotos:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqHZtHZTLoEyKQYIA_j2mq0A177P_SYiE85Q&s","https://i.ytimg.com/vi/ruJP73lSqTU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDc-pf8mAVlP1QazGyHv8JZ_m6eqg"],videos:["https://www.youtube.com/embed/OmMF9EDbmQQ","https://www.youtube.com/embed/ML2560C9Xw4","https://www.youtube.com/embed/riilLCDgf-s"]},
+  {nombre:"Genshin Impact",link:"juegos/genshin.html",fotos:["https://tse3.mm.bing.net/th/id/OIP.Ma2McBHH8bnBFAyzBXrmlAHaHa?cb=12&pid=Api", "https://tse3.mm.bing.net/th/id/OIP.wdClNm72rbrJ_hTPmHmJkAHaEs?cb=12&pid=Api" ],videos:["https://www.youtube.com/embed/AgC2JLuG62U","https://www.youtube.com/embed/P6p0xxKuwf4","https://www.youtube.com/embed/Wz1BZLGWAXA"]},
+  {nombre:"Apex Legends",link:"juegos/apex.html",fotos:["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/e2d5d1e30c6482a63b65e054193b05edf373ea3c/ss_e2d5d1e30c6482a63b65e054193b05edf373ea3c.1920x1080.jpg?t=1754578148" , "https://d1lss44hh2trtw.cloudfront.net/assets/article/2025/02/09/s24-launch-assultsquad_feature.jpg" ],videos:[ "https://www.youtube.com/embed/Vihy9AUJJrE","https://www.youtube.com/embed/vo1YUS9C3cU","https://www.youtube.com/embed/W9pDm3lVnS4"]},
+  {nombre:"Diablo IV",link:"juegos/diablo4.html",fotos:["https://tse1.mm.bing.net/th/id/OIP.VFXuK43LU-p6esNCdqZP1gHaEe?pid=Api", "https://tse4.mm.bing.net/th/id/OIP.aXQ6Xw0PbQlaM5OwYJe3EwHaEK?pid=Api"],videos:["https://www.youtube.com/embed/zJQa-a1pjn4","https://www.youtube.com/embed/wH72EpRepWM","https://www.youtube.com/embed/94wQxtv_sAc"]},
+  {nombre:"Destiny 2",link:"juegos/destiny2.html",fotos:[" https://cdn.mos.cms.futurecdn.net/48JxNqomTMVC894zPAtxFP-1200-80.jpg","https://static0.thegamerimages.com/wordpress/wp-content/uploads/2024/06/prismatic-destiny-2.jpeg?w=1600&h=900&fit=crop"],videos:["https://www.youtube.com/embed/hdWkpbPTpmE","https://www.youtube.com/embed/iqled6JEqyc","https://www.youtube.com/embed/qlylquFX6EE"]},
+  {nombre:"No Man's Sky",link:"juegos/nomanssky.html",fotos:[ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkLfNrWB2s2f4eFtfAPrVK5uBQbVReMpX-pA&s" ,"https://i.blogs.es/8adcc0/no-mans-sky-barcos-1/840_560.jpeg" ],videos:["https://www.youtube.com/embed/SsX2hK6yBPU","https://www.youtube.com/embed/qHZLz1MW0aE","https://www.youtube.com/embed/SmEb8UwENoo"]},
+  {nombre:"Dead by Daylight",link:"juegos/deadbydaylight.html",fotos:["https://i.blogs.es/49d0b4/270520-dead-daylight-preview/1366_2000.jpeg" , "https://bloody-disgusting.com/wp-content/uploads/2024/03/dbdslipknot.jpg" ],videos:["https://www.youtube.com/embed/JGhIXLO3ul8","https://www.youtube.com/embed/zjxgD2G9POA","https://www.youtube.com/embed/r8myRApJ_YI"]},
+  {nombre:"Among Us",link:"juegos/amongus.html",fotos:["https://parental-control.net/images/articles/1755845145.2557.webp", "https://oyster.ignimgs.com/mediawiki/apis.ign.com/among-us/2/24/Screenshot_%28376%29.png?width=396&format=jpg&auto=webp&quality=80"],videos:["https://www.youtube.com/embed/0YKjFoGxbec","https://www.youtube.com/embed/y8sSIGon3Yc","https://www.youtube.com/embed/eJRgQfXvGkE"]},
+  {nombre:"Fall Guys",link:"juegos/fallguys.html",fotos:["https://cdn2.unrealengine.com/ccc4aa03b9f1c9a05b3237948802407d-1920x1080-18cbfe543d40.jpeg","https://cdn2.unrealengine.com/fg-fg-1920x1080-b25bc4113574.jpg"],videos:["https://www.youtube.com/embed/u5UbrOmeczA","https://www.youtube.com/embed/s8uYE9r3hIg","https://www.youtube.com/embed/9j-eu4RvHgM"]},
+  {nombre:"Final Fantasy XIV Online",link:"juegos/ffxiv.html",fotos:["https://blz-contentstack-images.akamaized.net/v3/assets/bltf408a0557f4e4998/blt1810ffc4276a4d1c/68a78a3cfe4f391dd352c46b/OW2_S18_Launch_BNET_Shop_ProductBrowsingCard_1920x1080.png","https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltdabc3782553659f1/6785b50a1970a9f14eb5ccd7/xboxshowcase.png"],videos:["https://www.youtube.com/embed/oU4umWLvB2s","https://www.youtube.com/embed/Ndt6jpav8dA","https://www.youtube.com/embed/0d9wEX9UHC4"]},
+  {nombre:"Overwatch 2",link:"juegos/overwatch2.html",fotos:[],videos:["https://www.youtube.com/embed/lkTHRdZzl1o","https://www.youtube.com/embed/E9tUpO0BTQY","https://www.youtube.com/embed/pnNhqcjgM5o"]},
+  {nombre:"Warframe",link:"juegos/warframe.html",fotos:[],videos:["https://www.youtube.com/embed/c7uNGwugV2k","https://www.youtube.com/embed/cyeFvgvWvsY","https://www.youtube.com/embed/N6Se_txrVO8"]},
+  {nombre:"The Elder Scrolls Online",link:"juegos/teso.html",fotos:[],videos:["https://www.youtube.com/embed/qzzAV9MIX38","https://www.youtube.com/embed/XaI-EOVpDvo","https://www.youtube.com/embed/AITD9dJ8gnY"]},
+  {nombre:"Forza Horizon 5",link:"juegos/forzah5.html",fotos:["https://cdn.hobbyconsolas.com/sites/navi.axelspringer.es/public/media/image/2021/11/koenigsegg-jesko-forza-horizon-5-2529271.jpg?tf=3840x", "https://acnews.blob.core.windows.net/imgnews/large/NAZ_c0e56f46b74f45f9b1a4c7580a067ab2.jpg"],videos:["https://www.youtube.com/embed/5LyGv2kulWY","https://www.youtube.com/embed/MHwni8iWiFU","https://www.youtube.com/embed/jtuHNsMa3Fs"]},
+  {nombre:"It Takes Two",link:"juegos/ittakestwo.html",fotos:["https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/bltdb3079a6d3bf4563/650f13dba4952877756c7d5b/It_Takes_Two_Header.png?disable=upscale&width=1200&height=630&fit=crop","https://image.api.playstation.com/vulcan/ap/rnd/202012/0815/0Xqi1LgRoEtJ5zlFprpd54Vu.png"],videos:["https://www.youtube.com/embed/GAWHzGNcTEw","https://www.youtube.com/embed/yZ2VB6nbsUI","https://www.youtube.com/embed/11r97sZEIZQ"]},
+  {nombre:"Grand Theft Auto V",link:"juegos/gtav.html",fotos:["https://cdn.hobbyconsolas.com/sites/navi.axelspringer.es/public/media/image/2014/11/410090-analisis-gta-v-ps4-xbox-one-pc.png?tf=3840x","https://i.blogs.es/6a071d/gtav/1366_2000.jpg"],videos:["https://www.youtube.com/embed/N-xHcvug3WI","https://www.youtube.com/embed/xv3wFGGeIsI","https://www.youtube.com/embed/wB5Xt_2Rh9M"]},
+  {nombre:"Hollow Knight",link:"juegos/hollowknight.html",fotos:["https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000003208/4643fb058642335c523910f3a7910575f56372f612f7c0c9a497aaae978d3e51","https://image.api.playstation.com/vulcan/ap/rnd/202508/2503/9396dc04cc0161e5a17f8775402f2c3afdcb5d8043a7ebf8.png?w=440"],videos:["https://www.youtube.com/embed/U8Wz-VwX5dw","https://www.youtube.com/embed/76wIRNsDPPw","https://www.youtube.com/embed/2EZozh4w03U"]},
+  {nombre:"Tetris Effect: Connected",link:"juegos/tetriseffect.html",fotos:["https://cdn1.epicgames.com/offer/76339caf9e8e4d24b62761c736e82b42/EGS_TetrisEffectConnected_MonstarsincResonairStageGames_S1_2560x1440-973b58bf2a546f41339157cfc827a6a6","https://cdn.mos.cms.futurecdn.net/qSPdNJErebSF3bJU2rB39e.jpg"],videos:["https://www.youtube.com/embed/oEeGq3srOgM","https://www.youtube.com/embed/TpsJktNeeVA","https://www.youtube.com/embed/PPSkZLPWgIM"]},
+  {nombre:"Super Mario Odyssey",link:"juegos/supermarioodyssey.html",fotos:["https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000001130/c42553b4fd0312c31e70ec7468c6c9bccd739f340152925b9600631f2d29f8b5","https://www.vice.com/wp-content/uploads/sites/2/2017/09/1506002964783-1505841172736-NintendoSwitch_SuperMarioOdyssey_Presentation2017_scrn05_bmp_jpgcopy.jpeg"],videos:["https://www.youtube.com/embed/CzzvOv8Scx4","https://www.youtube.com/embed/ICRlxyBIyPo","https://www.youtube.com/embed/vDwQpTFW2us"]},
+  {nombre:"God of War (2018)",link:"juegos/godofwar2018.html",fotos:["https://cdn.hobbyconsolas.com/sites/navi.axelspringer.es/public/media/image/2018/04/god-war-analisis.jpg?tf=3840x","https://media.vandal.net/master/27407/god-of-war-201842202610_1.jpg"],videos:["https://www.youtube.com/embed/YAS-_YJ27Ec","https://www.youtube.com/embed/_oOZG5-tqpA","https://www.youtube.com/embed/1rJBP0jz95M"]},
+  {nombre:"Valorant",link:"juegos/valorant.html",fotos:["https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/c6c50b680c5e1846a9c77f86d5aa357d46584ffe-1920x1080.png?auto=format&fit=fill&q=80&w=1082","https://static.wikia.nocookie.net/valorant/images/3/3a/Closed_Beta_Promo.jpg/revision/latest/scale-to-width-down/284?cb=20200409115659"],videos:["https://www.youtube.com/embed/KbFWhffLM-A","https://www.youtube.com/embed/GAkFklRvhjU","https://www.youtube.com/embed/SkmTMha31qc"]},
+  {nombre:"The Legend of Zelda",link:"juegos/zelda.html",fotos:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzm_F7qsg_I9IZhBJkjnvgDNlrHvay8dI-PA&s"],videos:["https://www.youtube.com/embed/uHGShqcAHlQ","https://www.youtube.com/embed/fb4__RzOVNs","https://www.youtube.com/embed/9tJEGGS_qT8"]},
+  {nombre:"Outlast",link:"juegos/outlast.html",fotos:["https://static.wikia.nocookie.net/outlast/images/6/6d/Outlast_Bundle_of_Terror.png/revision/latest/scale-to-width-down/1200?cb=20181022132129"],videos:["https://www.youtube.com/embed/2GPf3MdVOKI","https://www.youtube.com/embed/-4XudkeTlWo","https://www.youtube.com/embed/0p6G5Q2t_mM"]},
+  {nombre:"Sonic Frontiers",link:"juegos/sonicfrontiers.html",fotos:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw698cqFeth89TXURSim1mWnsbzqto0kPU6A&s"],videos:["https://www.youtube.com/embed/RbrJvk73YDs","https://www.youtube.com/embed/vCYqUAnrHoU","https://www.youtube.com/embed/cxJ5_ovBC_g"]},
+  {nombre:"Pac-Man Museum+",link:"juegos/pacmanmuseum.html",fotos:["https://www.shutterstock.com/shutterstock/photos/2343762305/display_1500/stock-vector-retro-pixelated-pac-man-ghosts-set-blinky-fruit-pinky-inky-clyde-isolated-on-black-background-2343762305.jpg"],videos:["https://www.youtube.com/embed/mWfe5RyOneg","https://www.youtube.com/embed/KQ75qC9NaTs","https://www.youtube.com/embed/8kQW72gjXd8"]}
+];
+
+function mostrarGaleria(lista) {
+  const cont = document.getElementById("galleryContainer");
+  cont.innerHTML = "";
+  lista.forEach((juego,index) => {
+    let carouselItems = '';
+    juego.fotos.forEach((foto,i)=>{
+      carouselItems += `<div class="carousel-item ${i===0?'active':''}"><img src="${foto}" alt="${juego.nombre}"></div>`;
+    });
+    juego.videos.forEach(video=>{
+      carouselItems += `<div class="carousel-item"><iframe src="${video}" title="${juego.nombre} video" frameborder="0" allowfullscreen></iframe></div>`;
+    });
+
+    cont.innerHTML += `
+      <div class="game-card">
+        <h5>${juego.nombre}</h5>
+        <div id="carousel${index}" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">${carouselItems}</div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carousel${index}" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carousel${index}" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// Mostrar solo los primeros 5 juegos al inicio
+mostrarGaleria(juegos.slice(0,5));
+
+function buscarJuego() {
+  const texto = document.getElementById("searchInput").value.toLowerCase();
+  const filtrados = juegos.filter(j => j.nombre.toLowerCase().includes(texto));
+  mostrarGaleria(filtrados);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<div style="text-align: center; margin: 30px 0;">
+    <a href="pagdinicio.html">
+        <button style="
+            padding: 10px 20px; 
+            background-color: #2d2431; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            font-weight: bold; 
+            cursor: pointer;
+        ">
+            Volver al Inicio
+        </button>
+    </a>
+</div>
+</body>
+</html>

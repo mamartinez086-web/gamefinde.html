@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameFinder - Comunidad</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+  body {
+    background: radial-gradient(circle at top, #dad0da, #beadc5, #7c757f);
+    font-family: 'Poppins', sans-serif;
+    color: #3f2e4d;
+  }
+  header {
+    background-color: rgba(255,255,255,0.15);
+    backdrop-filter: blur(5px);
+    padding: 10px 30px;
+    border-radius: 0 0 15px 15px;
+  }
+  header h1 { color: #3f2e4d; font-weight: 600; }
+  .nav-link { color: #3f2e4d !important; font-weight: 500; }
+  .nav-link:hover { color: #fff !important; }
+
+  /* Foro */
+  .foro-section { padding: 30px 40px; display: grid; gap: 20px; }
+  .post-card {
+    background-color: rgba(255,255,255,0.18);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  .post-card:hover { transform: scale(1.03); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+  .post-card h5 { font-weight: 600; font-size: 1.2rem; }
+  .post-card p { font-size: 1rem; margin-top: 5px; }
+  .post-card .tags { font-size: 0.85rem; color: #b6afb7; margin-top: 8px; }
+
+  .comments { margin-top: 10px; display:flex; gap:5px; }
+  .comments input { flex:1; padding:8px; border-radius:5px; border:none; }
+  .comments button { padding:8px 12px; border:none; border-radius:5px; background-color:#837586; color:white; cursor:pointer; font-weight:bold; }
+  .comments button:hover { background-color:#b6afb7; color:#3f2e4d; }
+
+  /* Nuevo post */
+  .new-post { background-color: rgba(255,255,255,0.12); padding: 20px; border-radius:15px; backdrop-filter:blur(5px); margin-bottom:30px; }
+  .new-post input, .new-post textarea { width: 100%; padding:10px; margin-bottom:10px; border-radius:5px; border:none; }
+  .new-post button { background-color:#3f2e4d; color:white; padding:10px 20px; border:none; border-radius:5px; font-weight:bold; cursor:pointer; }
+  .new-post button:hover { background-color:#b6afb7; color:#3f2e4d; }
+
+  /* Juegos API Giant Bomb */
+  .api-games-section {
+    text-align:center; padding:40px 20px; background:rgba(255,255,255,0.1); border-radius:15px; margin:40px;
+  }
+  .api-games-container {
+    display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:25px;
+  }
+  .api-game-card {
+    width:200px; background:rgba(255,255,255,0.2); border-radius:10px; padding:10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .api-game-card:hover { transform:scale(1.05); box-shadow:0 4px 15px rgba(0,0,0,0.2); }
+  .api-game-card img { width:100%; height:150px; object-fit:cover; border-radius:10px; }
+  .api-game-card h6 { margin-top:10px; color:#3f2e4d; font-weight:600; font-size:1rem; }
+
+  /* Noticias */
+  .news-grid-horizontal {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 40px 40px 40px;
+    flex-wrap: wrap;
+  }
+  .news-card {
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 15px;
+    backdrop-filter: blur(4px);
+    text-align: center;
+    width: 300px;
+    transition: all 0.3s ease;
+  }
+  .news-card:hover { transform: scale(1.03); }
+  .news-card img {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 10px;
+  }
+  .news-card h5 { color: #3f2e4d; font-size: 1rem; margin-bottom: 5px; }
+  .news-card a { text-decoration: none; color: #837586; font-weight: bold; transition: color 0.3s; }
+  .news-card a:hover { color: #b6afb7; }
+
+  /* Plataformas */
+  .platforms-section { 
+    display:flex; flex-wrap:wrap; justify-content:center; gap:25px; padding:40px 0; text-align:center; 
+  }
+  .platform-btn {
+    display:flex; align-items:center; gap:12px; 
+    padding:18px 28px; border-radius:15px; font-size:1.3rem; font-weight:bold;
+    text-decoration:none; color:white; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .platform-btn i { font-size:2rem; }
+  .platform-btn:hover { transform: scale(1.15); box-shadow:0 0 20px currentColor; }
+  .platform-btn.twitch { background:#9146FF; }
+  .platform-btn.discord { background:#5865F2; }
+  .platform-btn.xbox { background:#107C10; }
+  .platform-btn.playstation { background:#003791; }
+  .platform-btn.switch { background:#E60012; }
+  .platform-btn.steam { background:#171A21; }
+  .platform-btn.youtube { background:#FF0000; }
+  .platform-btn.spotify { background:#1DB954; }
+  .platform-btn.instagram { background:#C13584; }
+
+  footer { text-align:center; padding:15px; background-color: rgba(0,0,0,0.2); color:white; margin-top:40px; }
+</style>
+</head>
+<body>
+
+<header class="d-flex justify-content-between align-items-center">
+  <h1>🎮 GameFinder - Comunidad</h1>
+  <nav>
+    <ul class="nav">
+      <li class="nav-item"><a class="nav-link" href="pagdinicio.html">Inicio</a></li>
+      <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+      <li class="nav-item"><a class="nav-link" href="ranking.html">Ranking</a></li>
+      <li class="nav-item"><a class="nav-link active" href="comunidad.html">Comunidad</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Formulario para nuevo post -->
+<section class="foro-section">
+  <div class="new-post">
+    <h4>📝 Publicar un nuevo post</h4>
+    <input type="text" id="nuevoUsuario" placeholder="Tu nombre">
+    <input type="text" id="nuevoJuego" placeholder="Juego">
+    <input type="text" id="nuevoTags" placeholder="Etiquetas separadas por comas">
+    <textarea id="nuevoContenido" rows="4" placeholder="Escribe tu mensaje..."></textarea>
+    <button onclick="publicarPost()">Publicar</button>
+  </div>
+</section>
+
+<!-- Foro -->
+<section class="foro-section" id="foroSection"></section>
+
+<!-- Juegos API -->
+<section class="api-games-section">
+  <h2>🔥 Juegos Populares (API Giant Bomb)</h2>
+  <div class="api-games-container" id="apiGamesContainer"></div>
+</section>
+
+<!-- Noticias -->
+<section class="news-section">
+  <h2 style="text-align:center; color:#3f2e4d; margin-bottom:20px;">📰 Noticias y Actualizaciones</h2>
+  <div class="news-grid-horizontal">
+    <div class="news-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTViPzWp98g5ZahF2mDi8q1-Wh954SW8cpboQ&s" alt="Noticia 1">
+      <h5>Fortnite: Últimas noticias</h5>
+      <a href="https://x.com/Fortnite_ES/status/1183391788016558080" target="_blank">Ver más</a>
+    </div>
+    <div class="news-card">
+      <img src="https://i.ytimg.com/vi/FETchGbDGfA/hq720.jpg" alt="Noticia 2">
+      <h5>Actualización del mundo gamer</h5>
+      <a href="https://x.com/sammwy/status/1941368743394935253" target="_blank">Ver más</a>
+    </div>
+    <div class="news-card">
+      <img src="https://i.ytimg.com/vi/4ZKG4QlpRNI/maxresdefault.jpg" alt="Noticia 3">
+      <h5>Torneo reciente</h5>
+      <a href="https://x.com/RN_Noticias1/status/1977567686738743711" target="_blank">Ver más</a>
+    </div>
+  </div>
+</section>
+
+<!-- Plataformas -->
+<section class="platforms-section">
+  <a href="https://www.twitch.tv/" target="_blank" class="platform-btn twitch"><i class="fab fa-twitch"></i> Twitch</a>
+  <a href="https://discord.com/" target="_blank" class="platform-btn discord"><i class="fab fa-discord"></i> Discord</a>
+  <a href="https://www.xbox.com/" target="_blank" class="platform-btn xbox"><i class="fab fa-xbox"></i> Xbox</a>
+  <a href="https://www.playstation.com/" target="_blank" class="platform-btn playstation"><i class="fab fa-playstation"></i> PlayStation</a>
+  <a href="https://www.nintendo.com/switch/" target="_blank" class="platform-btn switch"><i class="fas fa-gamepad"></i> Switch</a>
+  <a href="https://store.steampowered.com/" target="_blank" class="platform-btn steam"><i class="fab fa-steam"></i> Steam</a>
+  <a href="https://www.youtube.com/" target="_blank" class="platform-btn youtube"><i class="fab fa-youtube"></i> YouTube</a>
+  <a href="https://www.spotify.com/" target="_blank" class="platform-btn spotify"><i class="fab fa-spotify"></i> Spotify</a>
+  <a href="https://www.instagram.com/" target="_blank" class="platform-btn instagram"><i class="fab fa-instagram"></i> Instagram</a>
+</section>
+
+<footer>© 2025 GameFinder - Todos los derechos reservados</footer>
+
+<!-- Botón de regreso -->
+<div style="text-align: center; margin: 30px 0;">
+  <a href="pagdinicio.html">
+    <button style="padding: 10px 20px; background-color: #2d2431; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
+      Volver al Inicio
+    </button>
+  </a>
+</div>
+
+<script>
+let posts = [
+  {usuario: "GamerAlex", juego: "Fortnite", contenido: "Alguien interesado en formar equipo para torneo de Fortnite?", etiquetas:["#Fortnite","#Torneo"], comentarios:[]},
+  {usuario: "PixelMaster", juego: "Minecraft", contenido: "Compartamos nuestras construcciones de Minecraft!", etiquetas:["#Minecraft","#Construcción"], comentarios:[]},
+  {usuario: "ShadowNinja", juego: "Valorant", contenido: "Busco jugadores para partidas ranked de Valorant.", etiquetas:["#Valorant","#Team"], comentarios:[]}
+];
+
+function mostrarPosts() {
+  const foro = document.getElementById("foroSection");
+  foro.innerHTML = "";
+  posts.forEach((post,index)=>{
+    foro.innerHTML += `
+      <div class="post-card">
+        <h5>${post.usuario} - ${post.juego}</h5>
+        <p>${post.contenido}</p>
+        <div class="tags">${post.etiquetas.join(" ")}</div>
+        <div class="comments">
+          <input type="text" id="input${index}" placeholder="Escribe un comentario...">
+          <button onclick="agregarComentario(${index})">Comentar</button>
+        </div>
+        <div id="comentarios${index}" style="margin-top:5px;"></div>
+      </div>
+    `;
+    const comentariosDiv = document.getElementById(`comentarios${index}`);
+    post.comentarios.forEach(c=>{
+      comentariosDiv.innerHTML += `<div>💬 ${c}</div>`;
+    });
+  });
+}
+
+function agregarComentario(index){
+  const input = document.getElementById(`input${index}`);
+  const texto = input.value.trim();
+  if(texto){
+    posts[index].comentarios.push(texto);
+    mostrarPosts();
+  }
+}
+
+function publicarPost(){
+  const usuario = document.getElementById("nuevoUsuario").value.trim();
+  const juego = document.getElementById("nuevoJuego").value.trim();
+  const contenido = document.getElementById("nuevoContenido").value.trim();
+  const etiquetas = document.getElementById("nuevoTags").value.split(",").map(t=>t.trim()).filter(t=>t);
+
+  if(usuario && juego && contenido){
+    posts.unshift({usuario,juego,contenido,etiquetas,comentarios:[]});
+    mostrarPosts();
+    document.getElementById("nuevoUsuario").value="";
+    document.getElementById("nuevoJuego").value="";
+    document.getElementById("nuevoContenido").value="";
+    document.getElementById("nuevoTags").value="";
+  }else{
+    alert("Completa todos los campos para publicar.");
+  }
+}
+
+// Mostrar posts iniciales
+mostrarPosts();
+
+// ====== API GIANT BOMB ======
+const API_KEY = '1afe2655eb6250d932f037f1776a7b1fb1987a8a';
+const GIANTBOMB_URL = `https://www.giantbomb.com/api/games/?api_key=${API_KEY}&format=json&field_list=name,image&limit=8`;
+
+async function cargarJuegosAPI() {
+  try {
+    const proxy = 'https://cors-anywhere.herokuapp.com/';
+    const response = await fetch(proxy + GIANTBOMB_URL, { headers: { 'User-Agent': 'GameFinderApp' } });
+    const data = await response.json();
+
+    const container = document.getElementById('apiGamesContainer');
+    container.innerHTML = "";
+
+    if (data.results) {
+      data.results.forEach(game => {
+        container.innerHTML += `
+          <div class="api-game-card">
+            <img src="${game.image?.small_url || 'https://via.placeholder.com/200x150'}" alt="${game.name}">
+            <h6>${game.name}</h6>
+          </div>
+        `;
+      });
+    }
+  } catch (error) {
+    console.error("Error al cargar juegos:", error);
+  }
+}
+cargarJuegosAPI();
+</script>
+
+</body>
+</html>

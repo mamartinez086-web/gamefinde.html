@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>It Takes Two - GameFinder</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle at top, #dad0da, #beadc5, #7c757f);
+      font-family: 'Poppins', sans-serif;
+      color: #3f2e4d;
+    }
+
+    .navbar {
+      background-color: rgba(45, 36, 49, 0.9);
+      backdrop-filter: blur(6px);
+    }
+
+    .navbar-brand {
+      font-weight: 600;
+      color: #fff !important;
+    }
+
+    .nav-link {
+      color: #d7c6e0 !important;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #fff !important;
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    .carousel-inner img, .carousel-inner iframe {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      background-color: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card-title {
+      font-weight: 600;
+      color: #2d2431;
+    }
+
+    .btn-custom {
+      background-color: #2d2431;
+      color: #fff;
+      font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+    }
+
+    .btn-custom:hover {
+      background-color: #463750;
+    }
+
+    footer {
+      background-color: rgba(0,0,0,0.3);
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="../pagdinicio.html">🎮 GameFinder</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="../inicio.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="../ranking.html">Ranking</a></li>
+          <li class="nav-item"><a class="nav-link" href="../comunidad.html">Comunidad</a></li>
+          <li class="nav-item"><a class="nav-link" href="../juegos.html">Juegos</a></li>
+          <li class="nav-item"><a class="nav-link" href="../lonuevo.html">Lo nuevo</a></li>
+          <li class="nav-item"><a class="nav-link" href="../proximamente.html">Próximamente</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECCIÓN 1: CARRUSEL -->
+  <section class="text-center">
+    <div class="container">
+      <h1 class="fw-bold mb-4">🎎 It Takes Two</h1>
+      <div id="carouselItTakesTwo" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="data:image/jpeg;base64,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" alt="It Takes Two imagen 1">
+          </div>
+          <div class="carousel-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSwpjgG1Xqkt2SginHRE-z6PA_4fiGskfr5Q&s" alt="It Takes Two imagen 2">
+          </div>
+          <div class="carousel-item">
+            <iframe  src="https://www.youtube.com/embed/GAWHzGNcTEw" title="It Takes Two Trailer" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselItTakesTwo" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselItTakesTwo" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+      <a href="#info" class="btn btn-custom mt-4">Ver más información</a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: INFORMACIÓN -->
+  <section id="info" class="bg-light text-center">
+    <div class="container">
+      <h2 class="mb-4 fw-bold">Supera desafíos y salva la relación</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-3">
+            <div class="card-body">
+              <h5 class="card-title">🏕 Historia general</h5>
+              <p class="card-text">
+                Juego cooperativo donde dos personajes, una pareja a punto de divorciarse, son transformados en muñecos y deben trabajar juntos para superar desafíos.
+              </p>
+              <button class="btn btn-custom" data-bs-toggle="collapse" data-bs-target="#historia">Leer más</button>
+              <div id="historia" class="collapse mt-3 text-start">
+                <p>Explora niveles creativos y fantásticos, resolviendo puzzles y obstáculos para avanzar en la historia de la pareja.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3">
+            <div class="card-body">
+              <h5 class="card-title">📖 Lore</h5>
+              <p class="card-text">
+                La historia explora temas de amor, conflicto y reconciliación, con un mundo fantástico lleno de metáforas visuales y creativas.
+              </p>
+              <button class="btn btn-custom" data-bs-toggle="collapse" data-bs-target="#lore">Explorar Lore</button>
+              <div id="lore" class="collapse mt-3 text-start">
+                <p>Cada nivel refleja emociones y etapas de la relación, haciendo del juego una experiencia narrativa única.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3">
+            <div class="card-body">
+              <h5 class="card-title">⚔️ Estrategias</h5>
+              <p class="card-text">Consejos para jugar cooperativo y superar todos los desafíos.</p>
+              <button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#estrategiasModal">Ver Estrategias</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE ESTRATEGIAS -->
+  <div class="modal fade" id="estrategiasModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: #f8f5fa; color:#3f2e4d;">
+        <div class="modal-header">
+          <h5 class="modal-title">Estrategias para It Takes Two</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-start">
+          <ul>
+            <li>Coopera y comunica con tu compañero para resolver puzzles y superar obstáculos.</li>
+            <li>Usa las habilidades complementarias de ambos personajes en cada situación.</li>
+            <li>Explora bien cada nivel y busca objetos ocultos para progresar.</li>
+            <li>Apoya al otro jugador y coordina movimientos para evitar fallos.</li>
+            <li>Practica paciencia y ensayo para superar retos difíciles.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN VOLVER -->
+  <div class="text-center my-5">
+    <a href="../pagdinicio.html" class="btn btn-custom">⬅ Volver al Inicio</a>
+  </div>
+
+  <footer>© 2025 GameFinder - Todos los derechos reservados</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

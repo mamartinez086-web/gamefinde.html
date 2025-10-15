@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Ranking de los mejores jugadores por juego.">
+  <meta name="keywords" content="GameFinder, ranking, videojuegos, jugadores, gaming">
+  <meta name="author" content="Eberic">
+  <meta name="application-name" content="Web EBC">
+  <meta name="generator" content="VSCode">
+  <title>GameFinder - Ranking</title>
+  <base href="http://www.example.com/page.html"/>
+  <link rel="stylesheet" href="index.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"> <style>
+    body {
+      background: radial-gradient(circle at top, #dad0da, #beadc5, #7c757f);
+      font-family: 'Poppins', sans-serif;
+      color: #3f2e4d;
+    }
+    header {
+      background-color: rgba(255,255,255,0.15);
+      backdrop-filter: blur(5px);
+      padding: 10px 30px;
+      border-radius: 0 0 15px 15px;
+    }
+    header h1 {
+      color: #3f2e4d;
+      font-weight: 600;
+    }
+    .nav-link {
+      color: #3f2e4d !important;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #fff !important;
+    }
+    .search-bar {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .search-bar input {
+      width: 60%;
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .search-bar button {
+      background-color: #837586;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      margin-left: 10px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .search-bar button:hover {
+      background-color: #b6afb7;
+    }
+    .ranking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 20px 40px;
+    }
+    .ranking-card {
+      background-color: rgba(255,255,255,0.15);
+      border-radius: 15px;
+      text-align: center;
+      padding: 20px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+    .ranking-card:hover {
+      transform: scale(1.05);
+      background-color: rgba(255,255,255,0.25);
+    }
+    .ranking-card img {
+      width: 100%;
+      height: 160px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .ranking-card table {
+      width: 100%;
+      margin-top: 10px;
+      color: #3f2e4d;
+    }
+    .ranking-card th {
+      color: #3f2e4d;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: rgba(0,0,0,0.2);
+      color: #fff;
+      margin-top: 40px;
+    }
+    #noResults {
+      text-align: center;
+      font-weight: 500;
+      color: #fff;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+<header class="d-flex justify-content-between align-items-center">
+  <h1>🏆 GameFinder Ranking</h1>
+  
+</header>
+
+<p class="text-center mt-4">Aquí encontrarás los mejores jugadores clasificados por juego. Usa la lupa para buscar por nombre o título.</p>
+
+<section class="search-bar">
+  <input type="text" id="searchInput" placeholder="🔍 Buscar juego o jugador..." oninput="buscarRanking()">
+  <button onclick="buscarRanking()">Buscar</button>
+</section>
+
+<section id="rankingContainer" class="ranking-grid"></section>
+<p id="noResults" class="d-none">No se encontraron resultados 😔</p>
+
+<footer>
+  © 2025 GameFinder - Todos los derechos reservados<br>
+</footer>
+
+<script>
+const rankings = [
+  
+  { juego: "Minecraft", imagen: " https://th.bing.com/th/id/OIP.YrnE2gUOd4X2EQ3b4BFymgHaEK?w=307&h=180&c=7&r=0&o=7&cb=12&dpr=2&pid=1.7&rm=3", plataformas: "PC, Móvil, Consolas",
+    jugadores: [ {nombre: "MineLord", puntos: 18000}, {nombre: "BuilderPro", puntos: 17500}, {nombre: "RedstoneGenius", puntos: 17000} ] },
+  { juego: "Fortnite", imagen: " https://th.bing.com/th/id/OIP.FPPTNKXuA_N_2KQ-_KnydQHaEK?w=313&h=180&c=7&r=0&o=7&cb=12&dpr=2&pid=1.7&rm=3", plataformas: "PC, Consolas, Móvil",
+    jugadores: [ {nombre: "VictoryRoyaleX", puntos: 15500}, {nombre: "ZeroBuildGod", puntos: 15100}, {nombre: "EpicLootPro", puntos: 14800} ] },
+  { juego: "Roblox", imagen: " https://th.bing.com/th/id/OIP.EGXSXviqIR4QaAKXRyvWMwHaGL?w=223&h=186&c=7&r=0&o=7&cb=12&dpr=2&pid=1.7&rm=3", plataformas: "PC, Móvil, Xbox",
+    jugadores: [ {nombre: "RobloxDev", puntos: 12500}, {nombre: "AdoptMeStar", puntos: 12200}, {nombre: "BloxKing", puntos: 11800} ] },
+  { juego: "Call of Duty: Warzone", imagen: "https://th.bing.com/th/id/OIP.pwPHA5Jjnmzyo1NrS0yydAHaEK?w=285&h=180&c=7&r=0&o=7&cb=12&dpr=2&pid=1.7&rm=3 ", plataformas: "PC, Xbox, PlayStation",
+    jugadores: [ {nombre: "NukeHunter", puntos: 16000}, {nombre: "RebirthPro", puntos: 15700}, {nombre: "GulagMaster", puntos: 15300} ] },
+  { juego: "Rocket League", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/252950/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "GrandChamp", puntos: 14500}, {nombre: "AerealPro", puntos: 14200}, {nombre: "FlipResetX", puntos: 13900} ] },
+  { juego: "Genshin Impact", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1780010/header.jpg", plataformas: "PC, Móvil, PlayStation",
+    jugadores: [ {nombre: "ArchonMaster", puntos: 17000}, {nombre: "TeyvatExplorer", puntos: 16500}, {nombre: "AbyssPro", puntos: 16000} ] },
+  { juego: "Phasmophobia", imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/739630/header.jpg", plataformas: "PC, Xbox",
+    jugadores: [ {nombre: "GhostHunter", puntos: 9200}, {nombre: "SpiritChaser", puntos: 8900}, {nombre: "ParaPro", puntos: 8600} ] },
+  { juego: "Apex Legends", imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "WraithMain", puntos: 13200}, {nombre: "PathfinderX", puntos: 12800}, {nombre: "BloodHunter", puntos: 12600} ] },
+  { juego: "Diablo IV", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/2344520/header.jpg", plataformas: "PC, Xbox, PlayStation",
+    jugadores: [ {nombre: "DarkSlayer", puntos: 15000}, {nombre: "HellKnight", puntos: 14200}, {nombre: "NecroQueen", puntos: 14000} ] },
+  { juego: "Destiny 2", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1085660/header.jpg", plataformas: "PC, Xbox, PlayStation",
+    jugadores: [ {nombre: "GuardianX", puntos: 13800}, {nombre: "TitanSoul", puntos: 13400}, {nombre: "HunterPro", puntos: 13000} ] },
+  { juego: "No Man's Sky", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/275850/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "GalaxyRider", puntos: 9900}, {nombre: "SpaceDreamer", puntos: 9700}, {nombre: "NovaPilot", puntos: 9400} ] },
+  { juego: "Dead by Daylight", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/381210/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch, Móvil",
+    jugadores: [ {nombre: "SurvivorX", puntos: 8700}, {nombre: "KillerMain", puntos: 8600}, {nombre: "EscapeQueen", puntos: 8500} ] },
+  { juego: "Among Us", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/945360/header.jpg", plataformas: "PC, Switch, Móvil, Xbox, PlayStation",
+    jugadores: [ {nombre: "SusMaster", puntos: 7900}, {nombre: "CrewmateX", puntos: 7600}, {nombre: "RedWasNot", puntos: 7500} ] },
+  { juego: "Fall Guys", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1097150/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "BeanKing", puntos: 9300}, {nombre: "FallPro", puntos: 9100}, {nombre: "StumbleStar", puntos: 8900} ] },
+  { juego: "Final Fantasy XIV Online", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/39210/header.jpg", plataformas: "PC, PlayStation, Mac",
+    jugadores: [ {nombre: "DragoonSoul", puntos: 14600}, {nombre: "WhiteMageX", puntos: 14400}, {nombre: "DarkKnight", puntos: 14000} ] },
+  { juego: "Overwatch 2", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/2357570/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "TracerPro", puntos: 12800}, {nombre: "ReinTank", puntos: 12500}, {nombre: "MercyMain", puntos: 12300} ] },
+  { juego: "Warframe", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/230410/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "TennoPrime", puntos: 13400}, {nombre: "VoidRunner", puntos: 13000}, {nombre: "LotusX", puntos: 12800} ] },
+  { juego: "The Elder Scrolls Online", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/306130/header.jpg", plataformas: "PC, Xbox, PlayStation, Mac",
+    jugadores: [ {nombre: "Dragonborn", puntos: 14700}, {nombre: "MageLord", puntos: 14500}, {nombre: "ThiefShadow", puntos: 14300} ] },
+  { juego: "Forza Horizon 5", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg", plataformas: "PC, Xbox",
+    jugadores: [ {nombre: "SpeedRacer", puntos: 15200}, {nombre: "DriftKing", puntos: 14800}, {nombre: "TurboPro", puntos: 14500} ] },
+  { juego: "It Takes Two", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1426210/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "TeamPlayer", puntos: 9800}, {nombre: "CoopMaster", puntos: 9600}, {nombre: "LoveBird", puntos: 9400} ] },
+  { juego: "Grand Theft Auto V", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg", plataformas: "PC, Xbox, PlayStation",
+    jugadores: [ {nombre: "LosSantosPro", puntos: 16500}, {nombre: "HeistKing", puntos: 16200}, {nombre: "GroveBoss", puntos: 15800} ] },
+  { juego: "Hollow Knight", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/367520/header.jpg", plataformas: "PC, Switch, Xbox, PlayStation",
+    jugadores: [ {nombre: "ShadeKnight", puntos: 8900}, {nombre: "BugHero", puntos: 8700}, {nombre: "SoulCollector", puntos: 8500} ] },
+  { juego: "Tetris Effect: Connected", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1003590/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "BlockMaster", puntos: 9700}, {nombre: "TSpinPro", puntos: 9400}, {nombre: "Tetrix", puntos: 9100} ] },
+  { juego: "Super Mario Odyssey", imagen: " https://th.bing.com/th/id/OIP.Vot8GDfyIWvSbO52djtnWAHaEK?w=328&h=184&c=7&r=0&o=7&cb=12&dpr=2&pid=1.7&rm=3 ", plataformas: "Nintendo Switch",
+    jugadores: [ {nombre: "PlumberKing", puntos: 8800}, {nombre: "PeachHero", puntos: 8600}, {nombre: "BowserRunner", puntos: 8400} ] },
+  { juego: "God of War (2018)", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1593500/header.jpg", plataformas: "PC, PlayStation",
+    jugadores: [ {nombre: "KratosMain", puntos: 14800}, {nombre: "BoyAtreus", puntos: 14400}, {nombre: "SpartanFury", puntos: 14200} ] },
+  { juego: "Valorant", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1778820/header.jpg", plataformas: "PC",
+    jugadores: [ {nombre: "ViperMain", puntos: 14400}, {nombre: "JettDash", puntos: 13900}, {nombre: "ClutchAce", puntos: 13500} ] },
+  { juego: "The Legend of Zelda: Breath of the Wild", imagen: "https://www.zelda.com/breath-of-the-wild/assets/media/wallpapers/desktop-1.jpg", plataformas: "Nintendo Switch, Wii U",
+    jugadores: [ {nombre: "HyruleHero", puntos: 15500}, {nombre: "LinkMaster", puntos: 15200}, {nombre: "ZeldaLight", puntos: 15000} ] },
+  { juego: "Outlast", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/238320/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "NightSurvivor", puntos: 8800}, {nombre: "DarkCam", puntos: 8500}, {nombre: "EscapePro", puntos: 8400} ] },
+  { juego: "Sonic Frontiers", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1237320/header.jpg", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "BlueBlur", puntos: 9900}, {nombre: "SpeedStar", puntos: 9700}, {nombre: "RingMaster", puntos: 9400} ] },
+  { juego: "Pac-Man Museum+", imagen: "https://th.bing.com/th/id/OIP.whjILhhl86kpVQ5Kb_41FgHaHa?w=162&h=180&c=7&r=0&o=7&cb=12&dpr=2&pid=1.7&rm=3", plataformas: "PC, Xbox, PlayStation, Switch",
+    jugadores: [ {nombre: "DotEater", puntos: 9100}, {nombre: "GhostRunner", puntos: 8800}, {nombre: "PacHero", puntos: 8600} ] }
+];
+
+function mostrarRankings(lista) {
+  const cont = document.getElementById("rankingContainer");
+  const noRes = document.getElementById("noResults");
+  cont.innerHTML = "";
+  if (lista.length === 0) {
+    noRes.classList.remove("d-none");
+    return;
+  } else {
+    noRes.classList.add("d-none");
+  }
+
+  lista.forEach(item => {
+    let tabla = `
+      <table class="table table-sm table-striped">
+        <thead><tr><th>Jugador</th><th>Puntos</th></tr></thead>
+        <tbody>
+          ${item.jugadores.map((j, index) => 
+            // Añadir clases de Bootstrap para resaltar los 3 primeros
+            `<tr class="${index === 0 ? 'table-warning' : index === 1 ? 'table-light' : index === 2 ? 'table-secondary' : ''}">
+              <td class="${index === 0 ? 'fw-bold' : ''}">${j.nombre}</td>
+              <td class="${index === 0 ? 'fw-bold' : ''}">${j.puntos}</td>
+            </tr>`
+          ).join("")}
+        </tbody>
+      </table>`;
+    cont.innerHTML += `
+      <div class="ranking-card">
+        <img src="${item.imagen}" alt="${item.juego}">
+        <h5 class="mt-2">${item.juego}</h5>
+        <p><small class="text-muted">${item.plataformas}</small></p>
+        ${tabla}
+      </div>`;
+  });
+}
+
+function buscarRanking() {
+  const texto = document.getElementById("searchInput").value.toLowerCase();
+  const filtrados = rankings.filter(item => 
+    item.juego.toLowerCase().includes(texto) ||
+    item.jugadores.some(j => j.nombre.toLowerCase().includes(texto))
+  );
+  mostrarRankings(filtrados);
+}
+
+mostrarRankings(rankings);
+</script>
+<div style="text-align: center; margin: 30px 0;">
+
+</body>
+</html>

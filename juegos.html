@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameFinder - Catálogo de Juegos</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body {
+    background: radial-gradient(circle at top, #dad0da, #beadc5, #7c757f);
+    font-family: 'Poppins', sans-serif;
+    color: #3f2e4d;
+  }
+
+  header {
+    background-color: rgba(255,255,255,0.15);
+    backdrop-filter: blur(5px);
+    padding: 10px 30px;
+    border-radius: 0 0 15px 15px;
+  }
+
+  header h1 {
+    color: #3f2e4d;
+    font-weight: 600;
+  }
+
+  .nav-link {
+    color: #3f2e4d !important;
+    font-weight: 500;
+  }
+
+  .nav-link:hover {
+    color: #fff !important;
+  }
+
+  .search-bar {
+    text-align: center;
+    margin: 30px 0;
+  }
+
+  .search-bar input {
+    width: 60%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 20px 40px;
+  }
+
+  .game-card {
+    background-color: rgba(255,255,255,0.15);
+    border-radius: 15px;
+    text-align: center;
+    padding: 15px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+  }
+
+  .game-card:hover {
+    transform: scale(1.05);
+    background-color: rgba(255,255,255,0.25);
+  }
+
+  .game-card img {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(0,0,0,0.2);
+    color: #fff;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header class="d-flex justify-content-between align-items-center">
+  <h1>🎮 GameFinder</h1>
+  <nav>
+    <ul class="nav">
+      <li class="nav-item"><a class="nav-link" href="pagdinicio.html">Inicio</a></li>
+      <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+      <li class="nav-item"><a class="nav-link" href="ranking.html">Ranking</a></li>
+      <li class="nav-item"><a class="nav-link" href="comunidad.html">Comunidad</a></li>
+      <li class="nav-item"><a class="nav-link active" href="juegos.html">Juegos</a></li>
+      <li class="nav-item"><a class="nav-link" href="lonuevo.html">Lo nuevo</a></li>
+      <li class="nav-item"><a class="nav-link" href="proximamente.html">Próximamente</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="search-bar">
+  <input type="text" id="searchInput" placeholder="Buscar un juego..." oninput="buscarJuego()">
+</section>
+
+<section id="gamesContainer" class="games-grid"></section>
+
+<footer>© 2025 GameFinder - Todos los derechos reservados</footer>
+
+<script>
+const juegos = [
+  { nombre: "Minecraft", link: "juegos/minecraft.html", plataformas: "PC, Xbox, PlayStation, Switch, Móvil", imagen: "https://noticias.upc.edu.pe/wp-content/uploads/2019/05/minecraft.jpg" },
+  { nombre: "Fortnite", link: "juegos/fortnite.html", plataformas: "PC, Xbox, PlayStation, Switch, Móvil", imagen: "https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/cm9wwjg2r2n9e08n4hrfeouns" },
+  { nombre: "Roblox", link: "juegos/roblox.html", plataformas: "PC, Xbox, Móvil", imagen: "https://d150u0abw3r906.cloudfront.net/wp-content/uploads/2023/01/image4.png" },
+  { nombre: "Call of Duty: Warzone", link: "juegos/warzone.html", plataformas: "PC, Xbox, PlayStation", imagen: "https://fotografias-neox.atresmedia.com/clipping/cmsimages02/2021/05/28/46B44E35-0E3B-4B4A-B7AA-6BAECF2A9A94/default.jpg" },
+  { nombre: "Phasmophobia", link: "juegos/phasmophobia.html", plataformas: "PC, Xbox", imagen: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/capsule_616x353.jpg?t=1756974755" },
+  { nombre: "Rocket League", link: "juegos/rocketleague.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://www.rocketleague.com/rr7/rl_evergreen-BuFUX3Ml.jpg" },
+  { nombre: "Genshin Impact", link: "juegos/genshin.html", plataformas: "PC, PlayStation, Móvil", imagen: "https://cdn.sortiraparis.com/images/80/66131/912171-genshin-impact-summer-with-genshin-le-festival-dedie-debarque-a-paris.jpg" },
+  { nombre: "Apex Legends", link: "juegos/apex.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/f002ac48d98f501231e7d8bd3cc418b65c8d511a/capsule_616x353.jpg" },
+  { nombre: "Diablo IV", link: "juegos/diablo4.html", plataformas: "PC, Xbox, PlayStation", imagen: "https://sm.ign.com/ign_latam/cover/d/diablo-iv/diablo-iv_vyyg.jpg" },
+  { nombre: "Destiny 2", link: "juegos/destiny2.html", plataformas: "PC, Xbox, PlayStation", imagen: "https://m.media-amazon.com/images/M/MV5BMjc1NGNlNzUtYjFlOS00Y2QxLWE2NzYtNDVhMTQ5NjkwZmZkXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
+  { nombre: "No Man's Sky", link: "juegos/nomanssky.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch-2/70010000099217/019e07d170c0a828eb8e8c20636f4d1fe413ff0044b1a4d3777d1ea268dc4724" },
+  { nombre: "Dead by Daylight", link: "juegos/deadbydaylight.html", plataformas: "PC, Xbox, PlayStation, Switch, Móvil", imagen: "https://cdn1.epicgames.com/spt-assets/2b2299be8ae84d679d4dc57c55af1510/dead-by-daylight-1hg3x.jpg" },
+  { nombre: "Among Us", link: "juegos/amongus.html", plataformas: "PC, Switch, Móvil, Xbox, PlayStation", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/945360/capsule_616x353.jpg?t=1678295020" },
+  { nombre: "Fall Guys", link: "juegos/fallguys.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://cdn2.unrealengine.com/fgss04-keyart-offerimagelandscape-2560x1440-2560x1440-89c8edd4ffe307f5d760f286a28c3404-2560x1440-e9d811eebce7.jpg" },
+  { nombre: "Final Fantasy XIV Online", link: "juegos/ffxiv.html", plataformas: "PC, PlayStation, Mac", imagen: "https://store-images.s-microsoft.com/image/apps.33872.14086588483758979.f8940ee5-5cb0-4776-90b9-0666c9dfc89b.701990ad-fc7e-4590-ae94-3b61e542506d?q=90&w=480&h=270" },
+  { nombre: "Overwatch 2", link: "juegos/overwatch2.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_Overwatch2_Season6_image1600w.png" },
+  { nombre: "Warframe", link: "juegos/warframe.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/230410/header.jpg" },
+  { nombre: "The Elder Scrolls Online", link: "juegos/teso.html", plataformas: "PC, Xbox, PlayStation, Mac", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/306130/header.jpg" },
+  { nombre: "Forza Horizon 5", link: "juegos/forzah5.html", plataformas: "PC, Xbox", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg" },
+  { nombre: "It Takes Two", link: "juegos/ittakestwo.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://cdn.akamai.steamstatic.com/steam/apps/1426210/header.jpg" },
+  { nombre: "Grand Theft Auto V", link: "juegos/gta5.html", plataformas: "PC, Xbox, PlayStation", imagen: "https://i.blogs.es/6a071d/gtav/450_1000.webp" },
+  { nombre: "Hollow Knight", link: "juegos/hollowknight.html", plataformas: "PC, Switch, Xbox, PlayStation", imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg4BSd8c4203DFdrRMpkk9gRxPIdeidlItGQ&s" },
+  { nombre: "Tetris Effect: Connected", link: "juegos/tetris.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://tetris.com/_next/image?url=https%3A%2F%2Fwww.datocms-assets.com%2F145957%2F1744284280-tetris-mobile.png&w=2048&q=75" },
+  { nombre: "Super Mario Odyssey", link: "juegos/supermario.html", plataformas: "Nintendo Switch", imagen: "https://www.nintendo.com/eu/media/images/10_share_images/portals_3/2x1_SuperMarioHub_image1600w.jpg" },
+  { nombre: "God of War (2018)", link: "juegos/godofwar.html", plataformas: "PC, PlayStation", imagen: "https://i.blogs.es/eadb27/1366_2000/1200_630.jpeg" },
+  { nombre: "Valorant", link: "juegos/valorant.html", plataformas: "PC", imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKiGZ8aPe95EMO9PtcUsoxyvP5FX3gKABZ_g&s" },
+  { nombre: "The Legend of Zelda: Breath of the Wild", link: "juegos/zelda.html", plataformas: "Nintendo Switch, Wii U", imagen: "https://www.nintendo.com/eu/media/images/other_22/character_hubs/the_legend_of_zelda/16x9_Other_TheLegendOfZelda_Hub.jpg" },
+  { nombre: "Outlast", link: "juegos/outlast.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://cdn1.epicgames.com/offer/e3e1dbeede5a471c9932edb2f7b99f51/EGS_Outlast2_RedBarrels_S1_2560x1440-37033d6c34773f1e81f280fc619b0fb3" },
+  { nombre: "Sonic Frontiers", link: "juegos/sonic.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/ncom/software/switch/70010000040331/96118506c3829370249225b8e82f1ae061036bdcf337b0265258efe1f8cf3bd9" },
+  { nombre: "Pac-Man Museum+", link: "juegos/pacman.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000051254/d041433f1ccd69d32f87ca0b04d7889a5e9f99d286e825facad822749033e636" }
+];
+
+function mostrarJuegos(lista) {
+  const cont = document.getElementById("gamesContainer");
+  cont.innerHTML = "";
+  lista.forEach(juego => {
+    cont.innerHTML += `
+      <div class="game-card">
+        <a href="${juego.link}">
+          <img src="${juego.imagen}" alt="${juego.nombre}">
+        </a>
+        <h5 class="mt-2">${juego.nombre}</h5>
+        <p>${juego.plataformas || "Plataformas no disponibles"}</p>
+      </div>
+    `;
+  });
+}
+
+mostrarJuegos(juegos);
+
+function buscarJuego() {
+  const texto = document.getElementById("searchInput").value.toLowerCase();
+  const filtrados = juegos.filter(j => j.nombre.toLowerCase().includes(texto));
+  mostrarJuegos(filtrados);
+}
+
+</script>
+<div style="text-align: center; margin: 30px 0;">
+    <a href="pagdinicio.html">
+        <button style="
+            padding: 10px 20px; 
+            background-color: #2d2431; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            font-weight: bold; 
+            cursor: pointer;
+        ">
+            Volver al Inicio
+        </button>
+    </a>
+</div>
+
+</body>
+</html>

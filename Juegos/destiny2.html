@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destiny 2 - GameFinder</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle at top, #dad0da, #beadc5, #7c757f);
+      font-family: 'Poppins', sans-serif;
+      color: #3f2e4d;
+    }
+
+    .navbar {
+      background-color: rgba(45, 36, 49, 0.9);
+      backdrop-filter: blur(6px);
+    }
+
+    .navbar-brand {
+      font-weight: 600;
+      color: #fff !important;
+    }
+
+    .nav-link {
+      color: #d7c6e0 !important;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #fff !important;
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    .carousel-inner img, .carousel-inner iframe {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      background-color: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card-title {
+      font-weight: 600;
+      color: #2d2431;
+    }
+
+    .btn-custom {
+      background-color: #2d2431;
+      color: #fff;
+      font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+    }
+
+    .btn-custom:hover {
+      background-color: #463750;
+    }
+
+    footer {
+      background-color: rgba(0,0,0,0.3);
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="../pagdinicio.html">🎮 GameFinder</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="../inicio.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="../ranking.html">Ranking</a></li>
+          <li class="nav-item"><a class="nav-link" href="../comunidad.html">Comunidad</a></li>
+          <li class="nav-item"><a class="nav-link" href="../juegos.html">Juegos</a></li>
+          <li class="nav-item"><a class="nav-link" href="../lonuevo.html">Lo nuevo</a></li>
+          <li class="nav-item"><a class="nav-link" href="../proximamente.html">Próximamente</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECCIÓN 1: CARRUSEL -->
+  <section class="text-center">
+    <div class="container">
+      <h1 class="fw-bold mb-4">🌌 Destiny 2</h1>
+      <div id="carouselDestiny" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="data:image/jpeg;base64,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" alt="Destiny 2 imagen 1">
+          </div>
+          <div class="carousel-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwzglAPGlo1HtghCYRK6iJjHCH7GUuxqfRGA&s" alt="Destiny 2 imagen 2">
+          </div>
+          <div class="carousel-item">
+            <iframe src="https://www.youtube.com/embed/ZSWN-VP0lD8?si=CD6CKSMTi_OOCuZI" title="Destiny 2 Trailer" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselDestiny" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselDestiny" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+      <a href="#info" class="btn btn-custom mt-4">Ver más información</a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: INFORMACIÓN -->
+  <section id="info" class="bg-light text-center">
+    <div class="container">
+      <h2 class="mb-4 fw-bold">Protege la Última Ciudad y domina la Luz</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-3">
+            <div class="card-body">
+              <h5 class="card-title">🏕 Historia general</h5>
+              <p class="card-text">
+                Destiny 2 es un shooter en primera persona con elementos MMO donde eres un Guardián que protege la Última Ciudad contra fuerzas alienígenas.
+              </p>
+              <button class="btn btn-custom" data-bs-toggle="collapse" data-bs-target="#historia">Leer más</button>
+              <div id="historia" class="collapse mt-3 text-start">
+                <p>Explora mundos, completa misiones y participa en eventos mientras desarrollas tu poder y habilidades.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3">
+            <div class="card-body">
+              <h5 class="card-title">📖 Lore</h5>
+              <p class="card-text">
+                Mundo futurista donde la Luz y la Oscuridad luchan por el destino de la humanidad, con personajes icónicos y facciones con historias profundas.
+              </p>
+              <button class="btn btn-custom" data-bs-toggle="collapse" data-bs-target="#lore">Explorar Lore</button>
+              <div id="lore" class="collapse mt-3 text-start">
+                <p>Combina tecnología, magia y guerra, con narrativas que se van descubriendo en misiones, raids y eventos especiales.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3">
+            <div class="card-body">
+              <h5 class="card-title">⚔️ Estrategias</h5>
+              <p class="card-text">Tips para progresar y sobrevivir en Destiny 2.</p>
+              <button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#estrategiasModal">Ver Estrategias</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE ESTRATEGIAS -->
+  <div class="modal fade" id="estrategiasModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: #f8f5fa; color:#3f2e4d;">
+        <div class="modal-header">
+          <h5 class="modal-title">Estrategias para Destiny 2</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-start">
+          <ul>
+            <li>Mejora armas y equipo para aumentar poder.</li>
+            <li>Coordina con tu equipo para misiones y raids.</li>
+            <li>Usa habilidades y supers estratégicamente.</li>
+            <li>Conoce mapas y respawns para moverte con ventaja.</li>
+            <li>Completa misiones diarias para progreso constante.</li>
+            <li>Mantente en movimiento para evitar daños en combate.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN VOLVER -->
+  <div class="text-center my-5">
+    <a href="../pagdinicio.html" class="btn btn-custom">⬅ Volver al Inicio</a>
+  </div>
+
+  <footer>© 2025 GameFinder - Todos los derechos reservados</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

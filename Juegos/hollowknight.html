@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hollow Knight - GameFinder</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle at top, #dad0da, #beadc5, #7c757f);
+      font-family: 'Poppins', sans-serif;
+      color: #3f2e4d;
+    }
+
+    .navbar {
+      background-color: rgba(45, 36, 49, 0.9);
+      backdrop-filter: blur(6px);
+    }
+
+    .navbar-brand {
+      font-weight: 600;
+      color: #fff !important;
+    }
+
+    .nav-link {
+      color: #d7c6e0 !important;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #fff !important;
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    .carousel-inner img, .carousel-inner iframe {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      background-color: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card-title {
+      font-weight: 600;
+      color: #2d2431;
+    }
+
+    .btn-custom {
+      background-color: #2d2431;
+      color: #fff;
+      font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+    }
+
+    .btn-custom:hover {
+      background-color: #463750;
+    }
+
+    footer {
+      background-color: rgba(0,0,0,0.3);
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="../pagdinicio.html">🎮 GameFinder</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="../inicio.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="../ranking.html">Ranking</a></li>
+          <li class="nav-item"><a class="nav-link" href="../comunidad.html">Comunidad</a></li>
+          <li class="nav-item"><a class="nav-link" href="../juegos.html">Juegos</a></li>
+          <li class="nav-item"><a class="nav-link" href="../lonuevo.html">Lo nuevo</a></li>
+          <li class="nav-item"><a class="nav-link" href="../proximamente.html">Próximamente</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECCIÓN 1: CARRUSEL -->
+  <section class="text-center">
+    <div class="container">
+      <h1 class="fw-bold mb-4">🐞 Hollow Knight</h1>
+      <div id="carouselHollow" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsIf1lhmAXfXIO5cxFKsEdwUostVmGDQxlKQ&s" alt="Hollow Knight imagen 1">
+          </div>
+          <div class="carousel-item">
+            <img src="data:image/jpeg;base64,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" alt="Hollow Knight imagen 2">
+          </div>
+          <div class="carousel-item">
+            <iframe src="https://www.youtube.com/embed/UAO2urG23S4"  title="Hollow Knight Trailer" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselHollow" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselHollow" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+      <a href="#info" class="btn btn-custom mt-4">Ver más información</a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: INFORMACIÓN -->
+  <section id="info" class="bg-light text-center">
+    <div class="container">
+      <h2 class="mb-4 fw-bold">Explora Hallownest y sus secretos</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-3">
+            <div class="card-body">
+              <h5 class="card-title">🏰 Historia general</h5>
+              <p class="card-text">
+                Eres un pequeño caballero explorando Hallownest, un antiguo reino insectoide corrompido por la infección.
+              </p>
+              <button class="btn btn-custom" data-bs-toggle="collapse" data-bs-target="#historia">Leer más</button>
+              <div id="historia" class="collapse mt-3 text-start">
+                <p>Descubres secretos sobre la infección, los antiguos gobernantes y tu propia identidad mientras luchas contra jefes y exploras el vasto mundo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3">
+            <div class="card-body">
+              <h5 class="card-title">📖 Lore</h5>
+              <p class="card-text">
+                Hallownest fue una próspera civilización insectoide gobernada por el Rey Pálido y marcada por una plaga que corrompió a sus habitantes.
+              </p>
+              <button class="btn btn-custom" data-bs-toggle="collapse" data-bs-target="#lore">Explorar Lore</button>
+              <div id="lore" class="collapse mt-3 text-start">
+                <p>La historia trata sobre sacrificio, corrupción y destino trágico. Los personajes tienen historias profundas y revelaciones ocultas que enriquecen la trama.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3">
+            <div class="card-body">
+              <h5 class="card-title">⚔️ Estrategias</h5>
+              <p class="card-text">Consejos para sobrevivir, explorar y derrotar jefes en Hollow Knight.</p>
+              <button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#estrategiasModal">Ver Estrategias</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE ESTRATEGIAS -->
+  <div class="modal fade" id="estrategiasModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: #f8f5fa; color:#3f2e4d;">
+        <div class="modal-header">
+          <h5 class="modal-title">Estrategias para Hollow Knight</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-start">
+          <ul>
+            <li>Aprende a esquivar y bloquear ataques enemigos.</li>
+            <li>Explora cada rincón para obtener charms que mejoran habilidades.</li>
+            <li>Usa el “dash” para evitar ataques y maniobrar en combate.</li>
+            <li>Mejora el nail y las magias para hacer más daño.</li>
+            <li>Usa bancos para guardar y recuperar salud.</li>
+            <li>Estudia patrones de jefes para saber cuándo atacar y cuándo esquivar.</li>
+            <li>No dudes en farmear geo si necesitas mejorar equipo o charms.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN VOLVER -->
+  <div class="text-center my-5">
+    <a href="../pagdinicio.html" class="btn btn-custom">⬅ Volver al Inicio</a>
+  </div>
+
+  <footer>© 2025 GameFinder - Todos los derechos reservados</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

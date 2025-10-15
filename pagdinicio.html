@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameFinder - Inicio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body {
+    background: radial-gradient(circle at top, #dad0da, #beadc5, #7c757f);
+    font-family: 'Poppins', sans-serif;
+    color: #3f2e4d;
+  }
+
+  header {
+    background-color: rgba(255,255,255,0.15);
+    backdrop-filter: blur(5px);
+    padding: 10px 30px;
+    border-radius: 0 0 15px 15px;
+  }
+
+  header h1 {
+    color: #3f2e4d;
+    font-weight: 600;
+  }
+
+  .nav-link {
+    color: #3f2e4d !important;
+    font-weight: 500;
+  }
+
+  .nav-link:hover {
+    color: #fff !important;
+  }
+
+  .search-bar {
+    text-align: center;
+    margin: 30px 0;
+  }
+
+  .search-bar input {
+    width: 60%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 20px 40px;
+  }
+
+  .game-card {
+    background-color: rgba(255,255,255,0.15);
+    border-radius: 15px;
+    text-align: center;
+    padding: 15px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+  }
+
+  .game-card:hover {
+    transform: scale(1.05);
+    background-color: rgba(255,255,255,0.25);
+  }
+
+  .game-card img {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .ads-section {
+    background-color: rgba(255,255,255,0.08);
+    margin: 60px 0;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 15px;
+  }
+
+  .ads-section img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 15px;
+    margin: 20px 0;
+  }
+
+  .review-form {
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 40px auto;
+    width: 70%;
+    text-align: center;
+    backdrop-filter: blur(6px);
+  }
+
+  .review-form input, .review-form textarea {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+  }
+
+  .review-form button {
+    background-color: #837586;
+    border: none;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+
+  .review-form button:hover {
+    background-color: #b6afb7;
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(0,0,0,0.2);
+    color: #fff;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header class="d-flex justify-content-between align-items-center">
+  <h1>🎮 GameFinder</h1>
+  <nav>
+    <ul class="nav">
+      <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+      <li class="nav-item"><a class="nav-link" href="ranking.html">Ranking</a></li>
+      <li class="nav-item"><a class="nav-link" href="comunidad.html">Comunidad</a></li>
+      <li class="nav-item"><a class="nav-link" href="juegos.html">Juegos</a></li>
+      <li class="nav-item"><a class="nav-link" href="lonuevo.html">Lo nuevo</a></li>
+      <li class="nav-item"><a class="nav-link" href="proximamente.html">Próximamente</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="search-bar">
+  <input type="text" id="searchInput" placeholder="Buscar un juego..." oninput="buscarJuego()">
+</section>
+
+<section id="gamesContainer" class="games-grid"></section>
+
+<!-- Anuncios / Novedades -->
+<section class="ads-section">
+  <h2>📰 Novedades del mundo gamer</h2>
+  <p>Descubre los próximos lanzamientos, actualizaciones y eventos de tus juegos favoritos.</p>
+  <img src="https://www.lavanguardia.com/files/image_449_220/uploads/2020/08/28/5faa6500143e8.png" alt="Nuevo videojuego">
+  <img src="https://www.viaxesports.com/wp-content/uploads/2022/04/1632130997_226287_1632131175_noticia_normal.jpeg" alt="Anuncio videojuego">
+</section>
+
+<!-- Formulario de reseñas -->
+<section class="review-form">
+  <h3>📝 Deja tu reseña</h3>
+  <p>Cuéntanos qué opinas de tus juegos favoritos</p>
+  <input type="text" id="nombre" placeholder="Tu nombre">
+  <input type="text" id="juego" placeholder="Juego">
+  <textarea id="comentario" rows="4" placeholder="Escribe tu reseña aquí..."></textarea>
+  <button onclick="enviarReseña()">Enviar reseña</button>
+  <p id="mensaje" class="mt-3"></p>
+</section>
+
+<footer>© 2025 GameFinder - Todos los derechos reservados</footer>
+
+<script>
+const juegos = [
+  { nombre: "Minecraft", link: "juegos/minecraft.html", plataformas: "PC, Xbox, PlayStation, Switch, Móvil", imagen: "https://noticias.upc.edu.pe/wp-content/uploads/2019/05/minecraft.jpg" },
+  { nombre: "Fortnite", link: "juegos/fortnite.html", plataformas: "PC, Xbox, PlayStation, Switch, Móvil", imagen: "https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/cm9wwjg2r2n9e08n4hrfeouns" },
+  { nombre: "Roblox", link: "juegos/roblox.html", plataformas: "PC, Xbox, Móvil", imagen: "https://d150u0abw3r906.cloudfront.net/wp-content/uploads/2023/01/image4.png" },
+  { nombre: "Call of Duty: Warzone", link: "juegos/warzone.html", plataformas: "PC, Xbox, PlayStation", imagen: "https://fotografias-neox.atresmedia.com/clipping/cmsimages02/2021/05/28/46B44E35-0E3B-4B4A-B7AA-6BAECF2A9A94/default.jpg" },
+  { nombre: "Phasmophobia", link: "juegos/phasmophobia.html", plataformas: "PC, Xbox", imagen: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/capsule_616x353.jpg?t=1756974755" },
+  { nombre: "Rocket League", link: "juegos/rocketleague.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://www.rocketleague.com/rr7/rl_evergreen-BuFUX3Ml.jpg" },
+  { nombre: "Genshin Impact", link: "juegos/genshin.html", plataformas: "PC, PlayStation, Móvil", imagen: "https://cdn.sortiraparis.com/images/80/66131/912171-genshin-impact-summer-with-genshin-le-festival-dedie-debarque-a-paris.jpg" },
+  { nombre: "Apex Legends", link: "juegos/apex.html", plataformas: "PC, Xbox, PlayStation, Switch", imagen: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/f002ac48d98f501231e7d8bd3cc418b65c8d511a/capsule_616x353.jpg" }
+];
+
+// Mostrar juegos
+function mostrarJuegos(lista) {
+  const cont = document.getElementById("gamesContainer");
+  cont.innerHTML = "";
+  lista.forEach(juego => {
+    cont.innerHTML += `
+      <div class="game-card">
+        <a href="${juego.link}">
+          <img src="${juego.imagen}" alt="${juego.nombre}">
+        </a>
+        <h5 class="mt-2">${juego.nombre}</h5>
+        <p>${juego.plataformas ? juego.plataformas : ""}</p>
+      </div>
+    `;
+  });
+}
+
+// Inicial: primeros 8 juegos locales
+mostrarJuegos(juegos);
+
+// Buscar juego local
+function buscarJuego() {
+  const texto = document.getElementById("searchInput").value.toLowerCase();
+  const filtrados = juegos.filter(j => j.nombre.toLowerCase().includes(texto));
+  mostrarJuegos(filtrados);
+}
+
+// Enviar reseña
+function enviarReseña() {
+  const nombre = document.getElementById("nombre").value.trim();
+  const juego = document.getElementById("juego").value.trim();
+  const comentario = document.getElementById("comentario").value.trim();
+  const msg = document.getElementById("mensaje");
+
+  if (!nombre || !juego || !comentario) {
+    msg.textContent = "Por favor completa todos los campos.";
+    msg.style.color = "orange";
+  } else {
+    msg.textContent = "Gracias por tu reseña 💬";
+    msg.style.color = "lightgreen";
+    document.getElementById("nombre").value = "";
+    document.getElementById("juego").value = "";
+    document.getElementById("comentario").value = "";
+  }
+}
+
+// ====== GIANT BOMB API ======
+const API_KEY = '1afe2655eb6250d932f037f1776a7b1fb1987a8a';
+const GIANTBOMB_URL = `https://www.giantbomb.com/api/games/?api_key=${API_KEY}&format=json&field_list=name,original_release_date,image&limit=10`;
+
+async function cargarJuegosGiantBomb() {
+  try {
+    const proxy = 'https://cors-anywhere.herokuapp.com/'; // Proxy para CORS
+    const response = await fetch(proxy + GIANTBOMB_URL, {
+      headers: { 'User-Agent': 'GameFinderApp' }
+    });
+    const data = await response.json();
+
+    if (data.results) {
+      const gbJuegos = data.results.map(j => ({
+        nombre: j.name,
+        link: "#",
+        imagen: j.image ? j.image.small_url : "https://via.placeholder.com/150"
+      }));
+      mostrarJuegos([...gbJuegos, ...juegos]);
+    }
+  } catch (error) {
+    console.error("Error al cargar juegos de Giant Bomb:", error);
+  }
+}
+
+// Cargar juegos Giant Bomb al inicio
+cargarJuegosGiantBomb();
+</script>
+
+</body>
+</html>
